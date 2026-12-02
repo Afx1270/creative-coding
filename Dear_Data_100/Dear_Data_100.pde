@@ -1,4 +1,9 @@
+
+// FONT
+
 PFont Tittlefont; // creates a variable which sets the name for the font
+
+// SHAPE POSITIONING
 
 int[] circleX = {100, 250, 400, 600, 850, 750,
   150, 350, 500, 900, 650, 320}; // creates a variable which is an array and is used as the x axis of the circles
@@ -15,34 +20,39 @@ int[] diamondY = {
   -375, -425, -475, -525, -575, -625
 };//creates a variable which is an array and is used as the y axis of the Dimonds
 
+
+// SHAPE SPEED (ANIMATION)
+
 float[] Yvelocity = {1.2, 2.1, 1.8, 2.5, 1.4, 1.7, 2.0, 1.3, 2.2, 1.5, 1.9, 2.4}; // this array sets the vertical speed of the shapes
 
 int[] circleStopY = {
   200, 350, 500, 250, 450, 600,
   300, 550, 400, 650, 150, 520
-};
+}; // here i have created an array which is used to set a stoping point for the circles
 
 int[] diamondStopY = {
   250, 450, 150, 550, 350, 600,
   200, 500, 300, 650, 400, 520
-};
+};// here i have created an array which is used to set a stoping point for the dimonds
+
+// COLOURS
 
 color[] colours = {
-  color(0, 102, 204, 180), // Ocean Blue
-  color(102, 204, 255, 180), // Ice Blue
-  color(0, 191, 166, 180), // Aqua
-  color(0, 153, 102, 180), // Emerald
-  color(144, 214, 155, 180), // Sage
-  color(34, 85, 51, 180), // Forest
-  color(123, 63, 228, 180), // Royal Purple
-  color(196, 167, 255, 180), // Lilac
-  color(74, 35, 130, 180), // Deep Plum
-  color(255, 255, 255, 180), // White Pearl
-  color(255, 215, 235, 180), // Rose Quartz
-  color(255, 200, 170, 180)   // Soft Peach
-};
+  color(0, 102, 204, 180),
+  color(102, 204, 255, 180),
+  color(0, 191, 166, 180),
+  color(0, 153, 102, 180),
+  color(144, 214, 155, 180),
+  color(34, 85, 51, 180),
+  color(123, 63, 228, 180),
+  color(196, 167, 255, 180),
+  color(74, 35, 130, 180),
+  color(255, 255, 255, 180),
+  color(255, 215, 235, 180),
+  color(255, 200, 170, 180)
+}; //  this array sets the colours of the shapes including both dimonds and circles
 
-//  this array sets the colours of the shapes
+// KEY DATA
 
 int[] keyX = {
   720, 720, 720, 720, 720, 720, 720, 720, 720, 720, 720, 720
@@ -50,27 +60,37 @@ int[] keyX = {
 
 int[] keyY = {
   155, 195, 235, 275, 315, 355, 395, 435, 475, 515, 555, 595
-};//this is the x coordinates for the circles in the key
+};//this is the y coordinates for the circles in the key
+
+
+// WEEK SELECTION
 
 int selectedWeek = 1;
 int[] currentDayUses;
 int [] currentNightUses;
 
-class WeekData { // i have created a class called weekdata including 2 arrays one for day uses and one for night uses
+// CLASS FOR WEEK SELECTION
+
+class WeekData { // i have created a class called weekdata including 2 types of arrays one for day uses and one for night uses
   int[] dayUses;
   int[] nightUses;
 
-  WeekData(int[] day, int[] night) {
+  WeekData(int[] day, int[] night) { // week data consists of day and night data if which day = dayuses and night = nightuses
     dayUses = day;
     nightUses = night;
   }
 }
-// here i created three objects for week 1,2 & 3
+
+
+// WEEK OBJECTS
+
 WeekData week1;
 WeekData week2;
 WeekData week3;
 
-//Week 1 array data uses
+
+// WEEK 1 DATA
+
 int[] week1DayUses = {
   5, 2, 1, 5, 0, 3,
   0, 5, 2, 0, 0, 0
@@ -81,6 +101,8 @@ int[] week1NightUses = {
   7, 0, 2, 2, 1, 1
 };
 
+// WEEK 2 DATA
+
 int[] week2DayUses = {
   7, 3, 0, 3, 0, 7,
   1, 0, 0, 0, 1, 1
@@ -90,6 +112,8 @@ int[] week2NightUses = {
   7, 0, 0, 0, 6, 7,
   6, 0, 0, 2, 0, 0
 };
+
+// WEEK 3 DATA
 
 int [] week3DayUses = {
   7, 1, 7, 0, 0, 7,
@@ -102,36 +126,38 @@ int [] week3NightUses = {
 
 void setup()
 {
-  size(1000, 750);
-  Tittlefont = loadFont("Calibri-Bold-48.vlw");
+  size(1000, 750); // size of overall canvas
+  Tittlefont = loadFont("MalgunGothic-48.vlw"); // font is inserted 
+
+  week1 = new WeekData(week1DayUses, week1NightUses);
+  week2 = new WeekData(week2DayUses, week2NightUses);
+  week3 = new WeekData(week3DayUses, week3NightUses);
+//Three WeekData objects (week1, week2 and week3) are created, allowing related data to be stored in a single object rather than using separate arrays
 }
 
 void draw()
 {
 
-  background(215, 228, 238);
+  background(215, 228, 238); // colour of background
 
-  fill(30, 45, 70);
+  fill(30, 45, 70); // text colour
   textAlign(CENTER);
   textSize(30);
   textFont(Tittlefont, 30);
   text("SKIN DIARY", 500, 50); // sets title
 
   textSize(20);
-  text("Week 1", 400, 80);// sets subtittle for each week with the same font as the title
+  text("Week 1", 400, 80);
   text("Week 2", 500, 80);
   text("Week 3", 600, 80);
+// sets subtittle for each week with the same font as the title
 
   noFill();
   stroke(255, 0, 0);
   strokeWeight(2);
 
-  week1 = new WeekData(week1DayUses, week1NightUses);
-  week2 = new WeekData(week2DayUses, week2NightUses);
-  week3 = new WeekData(week3DayUses, week3NightUses);
-
-  //Three WeekData objects (week1, week2 and week3) are created, allowing related data to be stored in a single object rather than using separate arrays
-
+  // WEEK SELECTION BUTTON
+  
   if (selectedWeek == 1)// if week one is selected then create a red rectangle
   {
     rect(365, 58, 70, 30);
@@ -149,29 +175,28 @@ void draw()
 
   noStroke();
 
-  for (int i = 0; i < 12; i++)
+  for (int i = 0; i < 12; i++) // repeats 12 times once for each circle
   {
-    if (circleY[i] < circleStopY[i])
+    if (circleY[i] < circleStopY[i]) // checks if the circle has reached its stopping position
     {
-      circleY[i] += Yvelocity[i];
+      circleY[i] += Yvelocity[i]; // moves the circle down by its velocity amount
 
-      if (circleY[i] > circleStopY[i])
+      if (circleY[i] > circleStopY[i]) // checks if the circle has gone past its stopping position
       {
-        circleY[i] = circleStopY[i];
+        circleY[i] = circleStopY[i]; // places the circle exactly on the stopping position
       }
     }
   }
 
-  for (int i = 0; i < 12; i++)
+  for (int i = 0; i < 12; i++) // repeats 12 times once for each Diamond
   {
-    if (diamondY[i] < diamondStopY[i])
+    if (diamondY[i] < diamondStopY[i]) // checks if the Diamond has reached its stopping position
     {
-      diamondY[i] += Yvelocity[i]; 
-      // adds the velocity to the current Y position
+      diamondY[i] += Yvelocity[i]; // moves the diamond down by its velocity amount
 
-      if (diamondY[i] > diamondStopY[i])
+      if (diamondY[i] > diamondStopY[i]) // checks if the diamond has gone past its stopping position
       {
-        diamondY[i] = diamondStopY[i];
+        diamondY[i] = diamondStopY[i]; // places the diamond exactly on the stopping position
       }
     }
   }
@@ -198,7 +223,7 @@ void draw()
 
 
   for (int i = 0; i < 12; i++) {// Repeats for every coordinate in the array, increasing i by one each time to select the next position
-    if (currentDayUses[i] > 0) { // if the number of uses in the day is greater than 0 than do 20 + day usage x 8
+    if (currentDayUses[i] > 0) { // if the number of uses in the day is greater than 0 than do 20 + day usage x 10
       float circleSize = 20 + currentDayUses[i]*10; // this will also go through the for loop until i=12 that is when the sattement wil be false and it will stop creating circles and changing it sizes
 
       fill(colours[i]);
@@ -258,7 +283,7 @@ void draw()
     ellipse(800, 638, 20, 20);
     quad(910, 630, 920, 640, 910, 650, 900, 640); // this creates the shapes that diffrentiate day and night on the key with its labels
 
-    for (int i = 0; i < 12; i++)// thsi code repeats 12 times untill all the items from the array are used
+    for (int i = 0; i < 12; i++)// this code repeats 12 times untill all the items from the array are used and the statment becomes false 
     {
       fill(colours[i]);
       ellipse(keyX[i], keyY[i], 20, 20);
@@ -266,23 +291,23 @@ void draw()
     }
   }
 }
-// this makes a rectangle appear on the selected week
+
+ // WEEK SELECTION BUTTON
+
 void mousePressed()
 {
   if (mouseX > 370 && mouseX < 430 &&
-    mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
+      mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
   {
     selectedWeek = 1;
   }
-
-  if (mouseX > 470 && mouseX < 530 &&
-    mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
+  else if (mouseX > 470 && mouseX < 530 &&
+           mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
   {
     selectedWeek = 2;
   }
-
-  if (mouseX > 570 && mouseX < 630 &&
-    mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
+  else if (mouseX > 570 && mouseX < 630 &&
+           mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
   {
     selectedWeek = 3;
   }
