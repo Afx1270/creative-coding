@@ -38,18 +38,18 @@ int[] diamondStopY = {
 // COLOURS
 
 color[] colours = {
-  color(0, 102, 204, 180),
-  color(102, 204, 255, 180),
-  color(0, 191, 166, 180),
-  color(0, 153, 102, 180),
-  color(144, 214, 155, 180),
-  color(34, 85, 51, 180),
-  color(123, 63, 228, 180),
-  color(196, 167, 255, 180),
-  color(74, 35, 130, 180),
-  color(255, 255, 255, 180),
-  color(255, 215, 235, 180),
-  color(255, 200, 170, 180)
+  color(121, 1, 1, 180),
+  color(121, 1, 71, 180),
+  color(115, 1, 121, 180),
+  color(115, 115, 20, 180),
+  color(71, 1, 121, 180),
+  color(17, 1, 121, 180),
+  color(1, 62, 121, 180),
+  color(1, 88, 121, 180),
+  color(121, 75, 1, 180),
+  color(121, 53, 1, 180),
+  color(1, 121, 84, 180),
+  color(1, 121, 38, 180)
 }; //  this array sets the colours of the shapes including both dimonds and circles
 
 // KEY DATA
@@ -82,7 +82,8 @@ class WeekData { // i have created a class called weekdata including 2 types of 
     nightUses = night;
   }
 }
-
+int[] totalDayUses = new int[12];
+int[] totalNightUses = new int[12];
 
 // WEEK OBJECTS
 
@@ -135,17 +136,29 @@ void setup()
   week2 = new WeekData(week2DayUses, week2NightUses);
   week3 = new WeekData(week3DayUses, week3NightUses);
   //Three WeekData objects (week1, week2 and week3) are created, allowing related data to be stored in a single object rather than using separate arrays
+
+  for (int i = 0; i < 12; i++)
+  {
+    totalDayUses[i] =
+      (week1DayUses[i] +
+      week2DayUses[i] +
+      week3DayUses[i]);
+
+    totalNightUses[i] =
+     (week1NightUses[i] +
+      week2NightUses[i] +
+      week3NightUses[i]);
+  }
 }
 
 void draw()
 {
 
-  background(215, 228, 238); // colour of background
-
-  fill(30, 45, 70); // text colour
+  background(242, 239, 234); // colour of background
+  fill(48, 58, 82); // text colour
   textAlign(CENTER);
   textSize(30);
-  textFont(Tittlefont, 30);
+  textFont(Tittlefont, 40);
   text("SKIN DIARY", 500, 50); // sets title
 
   textSize(20);
@@ -153,7 +166,12 @@ void draw()
   text("Week 2", 500, 80);
   text("Week 3", 600, 80);
   // sets subtittle for each week with the same font as the title
-
+  if (selectedWeek == 4)
+  {
+    fill(48, 58, 82);
+    textSize(20);
+    text("TOTAL DATA", 500, 110);
+  }
   noFill();
   stroke(255, 0, 0);
   strokeWeight(2);
@@ -211,16 +229,25 @@ void draw()
   if (selectedWeek == 1)
   {
     currentWeek = week1;
+    currentDayUses = currentWeek.dayUses;
+    currentNightUses = currentWeek.nightUses;
   } else if (selectedWeek == 2)
   {
     currentWeek = week2;
-  } else
+    currentDayUses = currentWeek.dayUses;
+    currentNightUses = currentWeek.nightUses;
+  } else if (selectedWeek == 3)
   {
     currentWeek = week3;
+    currentDayUses = currentWeek.dayUses;
+    currentNightUses = currentWeek.nightUses;
+  } else
+  {
+    currentDayUses = totalDayUses;
+    currentNightUses = totalNightUses;
   }
   // Changes the displayed data based on the selected week.
-  currentDayUses = currentWeek.dayUses;
-  currentNightUses = currentWeek.nightUses;
+
   // Gets the day and night data from the selected week object.
 
 
@@ -229,7 +256,8 @@ void draw()
       float circleSize = 20 + currentDayUses[i]*10; // this will also go through the for loop until i=12 that is when the sattement wil be false and it will stop creating circles and changing it sizes
 
       fill(colours[i]);
-      noStroke();
+      stroke(55, 45, 45);
+      strokeWeight(1.5);
       ellipse(circleX[i], circleY[i],
         circleSize, circleSize); // here ive used the varibale circle size to determine the size of the circle
 
@@ -248,7 +276,8 @@ void draw()
       float diamondSize = 20 + currentNightUses[i] * 10;
 
       fill(colours[i]);
-      noStroke();
+      stroke(55, 45, 45);
+      strokeWeight(1.5);
 
       quad(
         diamondX[i], diamondY[i] - diamondSize/2,
@@ -333,5 +362,9 @@ void keyPressed()
   if (key == ' ')
   {
     showUses = !showUses; // when i press the spacebar where showUses was false it will become not false which is 'true'
+  }
+  if (key == 't' || key == 'T')
+  {
+    selectedWeek = 4;
   }
 }
