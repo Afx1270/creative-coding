@@ -26,13 +26,13 @@ int[] diamondY = {
 float[] Yvelocity = {1.2, 2.1, 1.8, 2.5, 1.4, 1.7, 2.0, 1.3, 2.2, 1.5, 1.9, 2.4}; // this array sets the vertical speed of the shapes
 
 int[] circleStopY = {
-  200, 350, 500, 250, 450, 600,
-  300, 550, 400, 650, 150, 520
+  180, 420, 620, 260, 500, 680,
+  330, 570, 120, 450, 240, 650
 }; // here i have created an array which is used to set a stoping point for the circles
 
 int[] diamondStopY = {
-  250, 450, 150, 550, 350, 600,
-  200, 500, 300, 650, 400, 520
+  520, 180, 380, 620, 260, 480,
+  130, 350, 680, 240, 560, 420
 };// here i have created an array which is used to set a stoping point for the dimonds
 
 // COLOURS
@@ -69,6 +69,8 @@ int selectedWeek = 1;
 int[] currentDayUses;
 int [] currentNightUses;
 
+boolean showUses = false;
+
 // CLASS FOR WEEK SELECTION
 
 class WeekData { // i have created a class called weekdata including 2 types of arrays one for day uses and one for night uses
@@ -92,7 +94,7 @@ WeekData week3;
 // WEEK 1 DATA
 
 int[] week1DayUses = {
-  5, 2, 1, 5, 0, 3,
+  5, 2, 1, 5, 0, 5,
   0, 5, 2, 0, 0, 0
 };
 
@@ -104,7 +106,7 @@ int[] week1NightUses = {
 // WEEK 2 DATA
 
 int[] week2DayUses = {
-  7, 3, 0, 3, 0, 7,
+  7, 3, 0, 2, 0, 7,
   1, 0, 0, 0, 1, 1
 };
 
@@ -116,23 +118,23 @@ int[] week2NightUses = {
 // WEEK 3 DATA
 
 int [] week3DayUses = {
-  7, 1, 7, 0, 0, 7,
+  7, 1, 6, 0, 0, 7,
   2, 0, 0, 0, 0, 0
 };
 int [] week3NightUses = {
   7, 0, 0, 0, 1, 7,
-  5, 0, 0, 6, 0, 0
+  4, 0, 0, 0, 0, 6
 };
 
 void setup()
 {
   size(1000, 750); // size of overall canvas
-  Tittlefont = loadFont("MalgunGothic-48.vlw"); // font is inserted 
+  Tittlefont = loadFont("MalgunGothic-48.vlw"); // font is inserted
 
   week1 = new WeekData(week1DayUses, week1NightUses);
   week2 = new WeekData(week2DayUses, week2NightUses);
   week3 = new WeekData(week3DayUses, week3NightUses);
-//Three WeekData objects (week1, week2 and week3) are created, allowing related data to be stored in a single object rather than using separate arrays
+  //Three WeekData objects (week1, week2 and week3) are created, allowing related data to be stored in a single object rather than using separate arrays
 }
 
 void draw()
@@ -150,14 +152,14 @@ void draw()
   text("Week 1", 400, 80);
   text("Week 2", 500, 80);
   text("Week 3", 600, 80);
-// sets subtittle for each week with the same font as the title
+  // sets subtittle for each week with the same font as the title
 
   noFill();
   stroke(255, 0, 0);
   strokeWeight(2);
 
   // WEEK SELECTION BUTTON
-  
+
   if (selectedWeek == 1)// if week one is selected then create a red rectangle
   {
     rect(365, 58, 70, 30);
@@ -230,6 +232,14 @@ void draw()
       noStroke();
       ellipse(circleX[i], circleY[i],
         circleSize, circleSize); // here ive used the varibale circle size to determine the size of the circle
+
+      if (showUses)
+      {
+        fill(255);
+        textAlign(CENTER, CENTER);
+        textSize(16);
+        text(currentDayUses[i], circleX[i], circleY[i]); // this makes the number of uses appear on the circles center in a white text
+      }
     }
   }
   for (int i = 0; i < 12; i++) {
@@ -246,6 +256,13 @@ void draw()
         diamondX[i], diamondY[i] + diamondSize/2,
         diamondX[i] - diamondSize/2, diamondY[i]
         );
+      if (showUses)
+      {
+        fill(255);
+        textAlign(CENTER, CENTER);
+        textSize(14);
+        text(currentNightUses[i], diamondX[i], diamondY[i]); // this makes the number of uses appear on the dimonds center in a white text
+      }
     }
   }
 
@@ -283,7 +300,7 @@ void draw()
     ellipse(800, 638, 20, 20);
     quad(910, 630, 920, 640, 910, 650, 900, 640); // this creates the shapes that diffrentiate day and night on the key with its labels
 
-    for (int i = 0; i < 12; i++)// this code repeats 12 times untill all the items from the array are used and the statment becomes false 
+    for (int i = 0; i < 12; i++)// this code repeats 12 times untill all the items from the array are used and the statment becomes false
     {
       fill(colours[i]);
       ellipse(keyX[i], keyY[i], 20, 20);
@@ -292,23 +309,29 @@ void draw()
   }
 }
 
- // WEEK SELECTION BUTTON
+// WEEK SELECTION BUTTON
 
 void mousePressed()
 {
   if (mouseX > 370 && mouseX < 430 &&
-      mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
+    mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
   {
     selectedWeek = 1;
-  }
-  else if (mouseX > 470 && mouseX < 530 &&
-           mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
+  } else if (mouseX > 470 && mouseX < 530 &&
+    mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
   {
     selectedWeek = 2;
-  }
-  else if (mouseX > 570 && mouseX < 630 &&
-           mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
+  } else if (mouseX > 570 && mouseX < 630 &&
+    mouseY > 60 && mouseY < 90) // if the mouse is pressed in this area than the rectangle will appear
   {
     selectedWeek = 3;
+  }
+}
+
+void keyPressed()
+{
+  if (key == ' ')
+  {
+    showUses = !showUses; // when i press the spacebar where showUses was false it will become not false which is 'true'
   }
 }
