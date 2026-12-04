@@ -77,7 +77,8 @@ class WeekData { // i have created a class called weekdata including 2 types of 
   int[] dayUses;
   int[] nightUses;
 
-  WeekData(int[] day, int[] night) { // week data consists of day and night data if which day = dayuses and night = nightuses
+  WeekData(int[] day, int[] night) { // there to tell Processing which arrays to store in the object when it is created
+    // week data consists of day and night data if which day = dayuses and night = nightuses
     dayUses = day;
     nightUses = night;
   }
@@ -224,12 +225,12 @@ void draw()
   int[] currentDayUses;
   int [] currentNightUses;
 
-  WeekData currentWeek;
+  WeekData currentWeek; // variable called currentWeek that can store a WeekData object
 
   if (selectedWeek == 1)
   {
     currentWeek = week1;
-    currentDayUses = currentWeek.dayUses;
+    currentDayUses = currentWeek.dayUses; //Goes inside the currentWeek object and gets its dayUses array
     currentNightUses = currentWeek.nightUses;
   } else if (selectedWeek == 2)
   {
