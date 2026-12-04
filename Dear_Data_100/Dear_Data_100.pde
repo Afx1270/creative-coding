@@ -7,8 +7,8 @@ PFont Tittlefont; // creates a variable which sets the name for the font
 
 int[] circleX = {100, 250, 400, 600, 850, 750,
   150, 350, 500, 900, 650, 320}; // creates a variable which is an array and is used as the x axis of the circles
-int[] circleY = { -50, -100, -150, -200, -250, -300,
-  -350, -400, -450, -500, -550, -600}; //creates a variable which is an array and is used as the y axis of the circles
+int[] circleY = { 180, 420, 620, 260, 500, 680,
+  330, 570, 120, 450, 240, 650}; //creates a variable which is an array and is used as the y axis of the circles
 
 int[] diamondX = {
   200, 420, 700, 900, 150, 350,
@@ -16,24 +16,9 @@ int[] diamondX = {
 };//creates a variable which is an array and is used as the x axis of the Dimonds
 
 int[] diamondY = {
-  -75, -125, -175, -225, -275, -325,
-  -375, -425, -475, -525, -575, -625
-};//creates a variable which is an array and is used as the y axis of the Dimonds
-
-
-// SHAPE SPEED (ANIMATION)
-
-float[] Yvelocity = {1.2, 2.1, 1.8, 2.5, 1.4, 1.7, 2.0, 1.3, 2.2, 1.5, 1.9, 2.4}; // this array sets the vertical speed of the shapes
-
-int[] circleStopY = {
-  180, 420, 620, 260, 500, 680,
-  330, 570, 120, 450, 240, 650
-}; // here i have created an array which is used to set a stoping point for the circles
-
-int[] diamondStopY = {
   520, 180, 380, 620, 260, 480,
   130, 350, 680, 240, 560, 420
-};// here i have created an array which is used to set a stoping point for the dimonds
+};//creates a variable which is an array and is used as the y axis of the Dimonds
 
 // COLOURS
 
@@ -146,7 +131,7 @@ void setup()
       week3DayUses[i]);
 
     totalNightUses[i] =
-     (week1NightUses[i] +
+      (week1NightUses[i] +
       week2NightUses[i] +
       week3NightUses[i]);
   }
@@ -195,32 +180,6 @@ void draw()
   }
 
   noStroke();
-
-  for (int i = 0; i < 12; i++) // repeats 12 times once for each circle
-  {
-    if (circleY[i] < circleStopY[i]) // checks if the circle has reached its stopping position
-    {
-      circleY[i] += Yvelocity[i]; // moves the circle down by its velocity amount
-
-      if (circleY[i] > circleStopY[i]) // checks if the circle has gone past its stopping position
-      {
-        circleY[i] = circleStopY[i]; // places the circle exactly on the stopping position
-      }
-    }
-  }
-
-  for (int i = 0; i < 12; i++) // repeats 12 times once for each Diamond
-  {
-    if (diamondY[i] < diamondStopY[i]) // checks if the Diamond has reached its stopping position
-    {
-      diamondY[i] += Yvelocity[i]; // moves the diamond down by its velocity amount
-
-      if (diamondY[i] > diamondStopY[i]) // checks if the diamond has gone past its stopping position
-      {
-        diamondY[i] = diamondStopY[i]; // places the diamond exactly on the stopping position
-      }
-    }
-  }
 
   int[] currentDayUses;
   int [] currentNightUses;
